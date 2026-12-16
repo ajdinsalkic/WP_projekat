@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPI Akademija</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Bočni meni (lijevo) -->
+  <aside class="bocni-meni" id="bocniMeni">
+    <div class="logo">
+      <div class="logo-znak">IPI</div>
+      <div>
+        <strong>IPI Akademija</strong>
+        <small>Tuzla</small>
+      </div>
+    </div>
+
+    <nav>
+      <ul class="meni">
+        <li><a href="#" data-sekcija="pocetna" class="aktivan">Početna</a></li>
+        <li><a href="#" data-sekcija="onama">O nama</a></li>
+        <li><a href="#" data-sekcija="kontakt">Kontakt</a></li>
+        <li class="padajuci" id="funZone">
+          <a href="#" id="funZoneLink">Student Fun Zone <span class="strelica"></span></a>
+          <ul class="podmeni">
+            <li><a href="#" data-stranica="bingo.html">Bingo</a></li>
+            <li><a href="#" data-stranica="kviz.html">Kviz</a></li>
+            <li><a href="#" data-stranica="whiteboard.html">Ploča za crtanje</a></li>
+            <li><a href="#" data-stranica="visionboard.html">Vizuelna ploča</a></li>
+            <li><a href="#" data-stranica="kanban.html">Kanban ploča</a></li>
+            <li><a href="#" data-stranica="akvarijum.html">Akvarijum</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="meni-dno">Web programiranje<br>2026/2027</div>
+  </aside>
+
+  <!-- Desni dio -->
+  <div class="sadrzaj">
+
+    <header class="gornja-traka">
+      <button class="dugme-meni" id="dugmeMeni">Meni</button>
+      <h2 id="naslovStranice">Početna</h2>
+    </header>
+
+    <main>
+      <!-- POČETNA -->
+      <section id="pocetna" class="sekcija aktivna">
+
+        <!-- Baner s datumom -->
+        <div class="baner">
+          <div class="baner-tekst">
+            <p class="pozdrav" id="pozdrav">Dobro došli</p>
+            <h1>IPI Akademija</h1>
+            <p>Mjesto gdje se uči, programira i druži. Odmori glavu u našem studentskom kutku za zabavu.</p>
+            <a href="#" class="dugme" data-stranica="akvarijum.html">Otvori akvarijum</a>
+          </div>
+          <div class="danas">
+            <span>Danas je</span>
+            <strong id="danasDan"></strong>
+            <small id="danasDatum"></small>
+          </div>
+        </div>
+
+        <!-- Lista stranica za zabavu -->
+        <div class="naslov-sekcije">
+          <h2>Izaberi zabavu</h2>
+          <p>Šest stranica koje su napravili studenti, sve na jednom mjestu.</p>
+        </div>
+
+        <div class="lista-zabave">
+          <a href="#" class="red" data-stranica="bingo.html">
+            <span class="broj">1</span>
+            <div><h3>Bingo</h3><p>Označi šta ti se desilo ove sedmice i skupi red.</p></div>
+            <span class="otvori">Otvori</span>
+          </a>
+          <a href="#" class="red" data-stranica="kviz.html">
+            <span class="broj">2</span>
+            <div><h3>Kviz</h3><p>Pet pitanja iz web programiranja. Koliko znaš?</p></div>
+            <span class="otvori">Otvori</span>
+          </a>
+          <a href="#" class="red" data-stranica="whiteboard.html">
+            <span class="broj">3</span>
+            <div><h3>Ploča za crtanje</h3><p>Crtaj mišem ili prstom i snimi crtež.</p></div>
+            <span class="otvori">Otvori</span>
+          </a>
+          <a href="#" class="red" data-stranica="visionboard.html">
+            <span class="broj">4</span>
+            <div><h3>Vizuelna ploča</h3><p>Zakači bilješke, citate i slike na pluto ploču.</p></div>
+            <span class="otvori">Otvori</span>
+          </a>
+          <a href="#" class="red" data-stranica="kanban.html">
+            <span class="broj">5</span>
+            <div><h3>Kanban ploča</h3><p>Rasporedi zadatke: za uraditi, u toku, završeno.</p></div>
+            <span class="otvori">Otvori</span>
+          </a>
+          <a href="#" class="red novo" data-stranica="akvarijum.html">
+            <span class="broj">6</span>
+            <div><h3>Akvarijum <em>novo</em></h3><p>Ribe, kafić, studio i zgrada ispod vode. Napravi svoj.</p></div>
+            <span class="otvori">Otvori</span>
+          </a>
+        </div>
+
+        <!-- Zašto mi -->
+        <div class="naslov-sekcije">
+          <h2>Zašto IPI Akademija?</h2>
+        </div>
+        <div class="razlozi">
+          <div><strong>01</strong><h3>Učenje kroz praksu</h3><p>Svaka vježba završava gotovim projektom koji možeš pokazati.</p></div>
+          <div><strong>02</strong><h3>Profesori uz tebe</h3><p>Konsultacije i pomoć kad god zapne s kodom.</p></div>
+          <div><strong>03</strong><h3>Studentski život</h3><p>Druženje, kafa i Student Fun Zone za svaku pauzu.</p></div>
+        </div>
+
+        <!-- Misao dana -->
+        <div class="misao">
+          <span>Misao dana</span>
+          <p id="misaoDana"></p>
+          <button id="novaMisao">Nova misao</button>
+        </div>
+      </section>
+
+      <!-- O NAMA -->
+      <section id="onama" class="sekcija">
+        <div class="dvije-kolone">
+          <div class="blok">
+            <h2>O nama</h2>
+            <p>IPI Akademija obrazuje buduće programere kroz praktičan rad, vježbe i projekte. Studenti od prvog semestra prave prave web stranice i aplikacije.</p>
+            <p>Student Fun Zone je dio stranice koji su napravili sami studenti kroz laboratorijske vježbe i projekte.</p>
+          </div>
+          <div class="lista-blok">
+            <div><strong>Studij</strong><span>Praktični programi iz informatike i programiranja.</span></div>
+            <div><strong>Praksa</strong><span>Vježbe i projekti na stvarnim primjerima.</span></div>
+            <div><strong>Zajednica</strong><span>Studenti i profesori na jednom mjestu.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTAKT -->
+      <section id="kontakt" class="sekcija">
+        <div class="dvije-kolone">
+          <form id="kontaktForma" class="forma">
+            <h2>Pošaljite nam poruku</h2>
+            <label for="ime">Ime i prezime</label>
+            <input type="text" id="ime" required>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" required>
+            <label for="poruka">Poruka</label>
+            <textarea id="poruka" rows="5" required></textarea>
+            <button type="submit">Pošalji poruku</button>
+            <p id="porukaPoslana" class="uspjeh"></p>
+          </form>
+          <div class="lista-blok tamni">
+            <div><strong>Adresa</strong><span>Tuzla, Bosna i Hercegovina</span></div>
+            <div><strong>Radno vrijeme</strong><span>Ponedjeljak – petak, 08:00 – 16:00</span></div>
+            <div><strong>Studentska služba</strong><span>Javite se putem forme i odgovorit ćemo vam.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENT FUN ZONE: ovdje se otvaraju sve igre i ploče -->
+      <section id="funzone" class="sekcija">
+        <iframe id="okvir" title="Student Fun Zone"></iframe>
+      </section>
+    </main>
+
+    <footer>© 2026 IPI Akademija · Projekat iz Web programiranja</footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

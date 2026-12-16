@@ -1,0 +1,411 @@
+/* ===== Glavna stranica IPI Akademija ===== */
+:root {
+  --tamna: #3d0c11;
+  --tamna2: #5a141b;
+  --tirkiz: #d62828;
+  --svijetla: #fdf1f0;
+  --koral: #f4a261;
+  --siva: #6b4a4d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--svijetla);
+  color: var(--tamna);
+  display: flex;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; }
+
+/* ===== Bočni meni ===== */
+.bocni-meni {
+  width: 250px;
+  flex-shrink: 0;
+  background: var(--tamna);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 15px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  padding: 0 8px;
+}
+
+.logo-znak {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--tirkiz);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.logo strong { display: block; font-size: 17px; }
+.logo small { color: #e0a7a3; }
+
+.meni, .podmeni { list-style: none; margin: 0; padding: 0; }
+
+.meni a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f3d3d0;
+  padding: 12px 14px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  border-left: 4px solid transparent;
+  transition: background 0.2s, color 0.2s;
+}
+
+.meni a:hover { background: var(--tamna2); color: white; }
+
+.meni a.aktivan {
+  background: var(--tamna2);
+  color: white;
+  border-left-color: var(--tirkiz);
+}
+
+/* Strelica uz Student Fun Zone (napravljena CSS-om) */
+.strelica {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.padajuci.otvoren .strelica { transform: rotate(-135deg); }
+
+/* Podmeni se otvara klikom */
+.podmeni {
+  display: none;
+  margin: 2px 0 8px 14px;
+  padding-left: 10px;
+  border-left: 1px solid #7a2a31;
+}
+
+.padajuci.otvoren .podmeni { display: block; }
+
+.podmeni a { font-size: 14px; padding: 9px 12px; }
+.podmeni a.aktivan { color: var(--tirkiz); background: none; border-left-color: transparent; font-weight: 600; }
+
+.meni-dno {
+  margin-top: auto;
+  font-size: 12px;
+  color: #c98a86;
+  padding: 0 8px;
+}
+
+/* ===== Desni dio ===== */
+.sadrzaj {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gornja-traka {
+  background: white;
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #f1d6d4;
+}
+
+.gornja-traka h2 { margin: 0; font-size: 20px; }
+
+.dugme-meni { display: none; }
+
+main { flex: 1; padding: 25px 30px; }
+
+.sekcija { display: none; max-width: 1150px; margin: 0 auto; }
+.sekcija.aktivna { display: block; }
+
+/* ===== Početna ===== */
+.baner {
+  background: var(--tamna);
+  color: white;
+  border-radius: 20px;
+  padding: 40px 45px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  border-bottom: 8px solid var(--tirkiz);
+}
+
+.pozdrav { color: var(--koral); font-weight: 600; margin: 0; }
+.baner h1 { font-size: 46px; margin: 5px 0 10px; }
+.baner-tekst p { color: #f3d3d0; max-width: 520px; }
+
+.dugme {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--tirkiz);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.dugme:hover { background: #a61e1e; }
+
+/* Kutija s današnjim datumom */
+.danas {
+  background: white;
+  color: var(--tamna);
+  border-radius: 16px;
+  padding: 22px 30px;
+  text-align: center;
+  min-width: 200px;
+}
+
+.danas span { font-size: 13px; color: var(--siva); }
+.danas strong { display: block; font-size: 28px; color: var(--tirkiz); text-transform: capitalize; }
+.danas small { color: var(--siva); }
+
+.naslov-sekcije { margin: 35px 0 15px; }
+.naslov-sekcije h2 { margin: 0; }
+.naslov-sekcije p { margin: 4px 0 0; color: var(--siva); }
+
+/* Lista stranica (redovi umjesto kartica) */
+.lista-zabave {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #f1d6d4;
+  overflow: hidden;
+}
+
+.red {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 22px;
+  color: var(--tamna);
+  border-bottom: 1px solid #f1d6d4;
+  transition: background 0.2s, padding-left 0.2s;
+}
+
+.red:last-child { border-bottom: none; }
+.red:hover { background: #fdf1f0; padding-left: 30px; }
+
+.red .broj {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fde0de;
+  color: var(--tirkiz);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.red div { flex: 1; }
+.red h3 { margin: 0; font-size: 17px; }
+.red p { margin: 2px 0 0; font-size: 14px; color: var(--siva); }
+
+.red em {
+  font-style: normal;
+  font-size: 11px;
+  background: var(--tirkiz);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+.red .otvori {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tirkiz);
+  border: 2px solid var(--tirkiz);
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+.red:hover .otvori { background: var(--tirkiz); color: white; }
+.red.novo .broj { background: var(--tirkiz); color: white; }
+
+/* Zašto IPI */
+.razlozi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.razlozi div {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  border-top: 5px solid var(--koral);
+}
+
+.razlozi strong { font-size: 30px; color: #f1d6d4; }
+.razlozi h3 { margin: 5px 0; }
+.razlozi p { margin: 0; color: var(--siva); font-size: 14px; }
+
+/* Misao dana */
+.misao {
+  margin-top: 30px;
+  background: var(--tirkiz);
+  color: white;
+  border-radius: 16px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.misao span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.misao p { flex: 1; margin: 0; font-size: 17px; font-style: italic; }
+
+.misao button {
+  background: white;
+  color: var(--tirkiz);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== O nama i Kontakt ===== */
+.dvije-kolone { display: flex; gap: 25px; align-items: flex-start; }
+.dvije-kolone > * { flex: 1; }
+
+.blok { background: white; padding: 30px; border-radius: 16px; border: 1px solid #f1d6d4; }
+.blok h2 { margin-top: 0; }
+.blok p { color: var(--siva); }
+
+.lista-blok { display: flex; flex-direction: column; gap: 12px; }
+
+.lista-blok div {
+  background: white;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border-left: 5px solid var(--koral);
+}
+
+.lista-blok strong { display: block; }
+.lista-blok span { color: var(--siva); font-size: 14px; }
+
+.lista-blok.tamni div { background: var(--tamna); color: white; border-left-color: var(--tirkiz); }
+.lista-blok.tamni span { color: #f3d3d0; }
+
+.forma {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #f1d6d4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.forma h2 { margin-top: 0; }
+
+.forma input,
+.forma textarea {
+  padding: 11px;
+  border: 1px solid #e8c3c0;
+  border-radius: 8px;
+  font-family: inherit;
+  margin-bottom: 8px;
+}
+
+.forma input:focus,
+.forma textarea:focus { outline: 2px solid var(--tirkiz); border-color: var(--tirkiz); }
+
+.forma button {
+  background: var(--tirkiz);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.forma button:hover { background: #a61e1e; }
+.uspjeh { color: #1a8a4a; }
+
+/* ===== Okvir (iframe) za Fun Zone ===== */
+#okvir {
+  width: 100%;
+  height: calc(100vh - 160px);
+  min-height: 650px;
+  border: none;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #f1d6d4;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  color: var(--siva);
+}
+
+/* ===== Telefoni i manji ekrani ===== */
+@media (max-width: 850px) {
+  body { display: block; }
+
+  .bocni-meni {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+  }
+
+  .bocni-meni.prikazan { display: flex; }
+
+  .dugme-meni {
+    display: block;
+    background: var(--tamna);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  main { padding: 15px; }
+  .baner { flex-direction: column; align-items: flex-start; padding: 30px; }
+  .baner h1 { font-size: 34px; }
+  .red .otvori { display: none; }
+  .misao { flex-direction: column; align-items: flex-start; }
+  .dvije-kolone { flex-direction: column; }
+}
