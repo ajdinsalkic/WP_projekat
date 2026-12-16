@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban ploča</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/kanban.css">
+</head>
+<body>
+
+  <h1>Kanban ploča</h1>
+
+  <div class="alatna-traka">
+    <button onclick="otvoriZadatak()">Dodaj zadatak</button>
+    <button onclick="snimiPNG('kanban', 'kanban-ploca')">Snimi kao PNG</button>
+    <button onclick="snimiPDF('kanban', 'kanban-ploca')">Snimi kao PDF</button>
+    <button class="crveno" onclick="otvoriModal('ocistiModal')">Očisti ploču</button>
+    <button class="tamno" onclick="otvoriMail()">Pošalji mailom</button>
+  </div>
+  <p class="uputa">Prevuci zadatak u drugu kolonu · dupli klik briše zadatak</p>
+
+  <div class="kanban" id="kanban">
+    <div class="kolona">
+      <h2>Za uraditi</h2>
+      <div class="lista" id="todo"></div>
+    </div>
+    <div class="kolona">
+      <h2>U toku</h2>
+      <div class="lista" id="progress"></div>
+    </div>
+    <div class="kolona">
+      <h2>Završeno</h2>
+      <div class="lista" id="done"></div>
+    </div>
+  </div>
+
+  <!-- Modal: novi zadatak -->
+  <div id="zadatakModal" class="modal">
+    <div class="modal-sadrzaj">
+      <h3>Novi zadatak</h3>
+      <input type="text" id="tekstZadatka" placeholder="Upiši zadatak...">
+      <div class="modal-dugmad">
+        <button onclick="dodajZadatak()">Dodaj</button>
+        <button class="crveno" onclick="zatvoriModal('zadatakModal')">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: očisti ploču -->
+  <div id="ocistiModal" class="modal">
+    <div class="modal-sadrzaj">
+      <h3>Očistiti ploču?</h3>
+      <p>Svi zadaci će biti obrisani.</p>
+      <div class="modal-dugmad">
+        <button class="crveno" onclick="ocistiPlocu()">Da, očisti</button>
+        <button onclick="zatvoriModal('ocistiModal')">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: pošalji mailom -->
+  <div id="mailModal" class="modal">
+    <div class="modal-sadrzaj">
+      <h3>Pošalji mailom</h3>
+      <input type="email" id="mailAdresa" placeholder="primjer@mail.com">
+      <div class="modal-dugmad">
+        <button onclick="posaljiMail()">Pošalji</button>
+        <button class="crveno" onclick="zatvoriMail()">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/alati.js"></script>
+  <script src="js/kanban.js"></script>
+</body>
+</html>

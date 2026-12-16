@@ -1,0 +1,48 @@
+/* ===== Kanban ploča ===== */
+.kanban {
+  display: flex;
+  gap: 15px;
+  padding: 10px;
+  background: var(--svijetla);
+}
+
+.kolona {
+  flex: 1;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  border-top: 5px solid var(--tirkiz);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.kolona:nth-child(2) { border-top-color: #f4b400; }
+.kolona:nth-child(3) { border-top-color: #2e9e44; }
+
+.kolona h2 { margin: 5px 0 10px; font-size: 20px; }
+
+.lista {
+  min-height: 300px;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.lista.iznad { background: #fde0de; } /* kad zadatak prelazi preko kolone */
+
+.zadatak {
+  background: #fff7a8;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  cursor: grab;
+  user-select: none;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+#done .zadatak { background: #c8f0d2; text-decoration: line-through; }
+
+.zadatak.povlaci { opacity: 0.5; }
+
+@media (max-width: 700px) {
+  .kanban { flex-direction: column; }
+}
