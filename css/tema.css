@@ -1,0 +1,90 @@
+/* ===== Zajednički stil za sve stranice iz Student Fun Zone ===== */
+/* Iste boje i font kao glavna stranica IPI Akademija */
+:root {
+  --tamna: #3d0c11;
+  --tirkiz: #d62828;
+  --svijetla: #fdf1f0;
+  --koral: #f4a261;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 15px;
+  font-family: 'Poppins', sans-serif;
+  background: var(--svijetla);
+  color: var(--tamna);
+  text-align: center;
+}
+
+h1 { margin: 5px 0 10px; }
+
+.uputa { font-size: 13px; color: #6b4a4d; margin: 0 0 10px; }
+
+/* Alatna traka s dugmadima */
+.alatna-traka {
+  background: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+button {
+  background: var(--tirkiz);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover { background: #a61e1e; }
+button.crveno { background: var(--koral); }
+button.crveno:hover { background: #e07b39; }
+button.tamno { background: var(--tamna); }
+button.tamno:hover { background: #6e1a22; }
+
+/* ===== Modal (pop-up) - preuzet sa Kanban stranice ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-sadrzaj {
+  background: white;
+  width: 320px;
+  margin: 12% auto;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal-sadrzaj h3 { margin-top: 0; }
+
+.modal-sadrzaj input {
+  width: 90%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+.modal-dugmad { margin-top: 20px; }
+.modal-dugmad button { margin: 0 8px; }
