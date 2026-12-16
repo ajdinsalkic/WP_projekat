@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akvarijum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/akvarijum.css">
+</head>
+<body>
+
+  <h1>Moj akvarijum</h1>
+  <p class="uputa">Klikni na ribu ili dekoraciju da je dodaš · povuci mišem da je premjestiš · dupli klik briše · pređi mišem preko ribe da vidiš ime · nahrani ribe ili će uginuti</p>
+
+  <div class="raspored">
+
+    <!-- Lijevi panel s izborom -->
+    <aside class="paleta">
+      <h3>Ribe i stanovnici</h3>
+      <div class="dugmad-izbor">
+        <button class="izbor" data-emoji="🦈" data-tip="riba" data-zona="povrsina"><span class="slicica">🦈</span>Morski pas</button>
+        <button class="izbor" data-emoji="🐟" data-tip="riba" data-zona="povrsina"><span class="slicica">🐟</span>Plava riba</button>
+        <button class="izbor" data-emoji="🐠" data-tip="riba" data-zona="sredina"><span class="slicica">🐠</span>Tropska riba</button>
+        <button class="izbor" data-emoji="🐡" data-tip="riba" data-zona="sredina"><span class="slicica">🐡</span>Napuhača</button>
+        <button class="izbor" data-emoji="🐢" data-tip="riba" data-zona="sredina"><span class="slicica">🐢</span>Kornjača</button>
+        <button class="izbor" data-emoji="🐙" data-tip="riba" data-zona="dno"><span class="slicica">🐙</span>Hobotnica</button>
+        <button class="izbor" data-emoji="🦀" data-tip="riba" data-zona="dno"><span class="slicica">🦀</span>Rak</button>
+        <button class="izbor" data-emoji="🦐" data-tip="riba" data-zona="dno"><span class="slicica">🦐</span>Škamp</button>
+      </div>
+
+      <h3>Dekoracije</h3>
+      <div class="dugmad-izbor">
+        <button class="izbor" data-emoji="kafic" data-tip="dekor" data-zona="pijesak"><span class="slicica">☕</span>Kafić San Remo</button>
+        <button class="izbor" data-emoji="studio" data-tip="dekor" data-zona="pijesak"><span class="slicica">🎵</span>Studio Mjehurić</button>
+        <button class="izbor" data-emoji="stan" data-tip="dekor" data-zona="pijesak"><span class="slicica">🏢</span>Stambena zgrada</button>
+      </div>
+
+      <h3>Boja vode</h3>
+      <div class="boje-vode">
+        <input type="color" id="bojaVode" value="#3fa7d6">
+        <span data-boja="#3fa7d6" style="background:#3fa7d6"></span>
+        <span data-boja="#1b6f8f" style="background:#1b6f8f"></span>
+        <span data-boja="#2fb59a" style="background:#2fb59a"></span>
+        <span data-boja="#6a5acd" style="background:#6a5acd"></span>
+        <span data-boja="#12263a" style="background:#12263a"></span>
+      </div>
+
+      <h3>Akcije</h3>
+      <div class="dugmad-izbor">
+        <button onclick="nahraniRibe()">Nahrani ribe</button>
+        <button class="crveno" onclick="ocistiAkvarijum()">Očisti</button>
+        <button onclick="snimiPNG('akvarijum', 'akvarijum')">Snimi kao PNG</button>
+        <button onclick="snimiPDF('akvarijum', 'akvarijum')">Snimi kao PDF</button>
+        <button class="tamno" onclick="otvoriMail()">Pošalji mailom</button>
+      </div>
+    </aside>
+
+    <!-- Sam akvarijum -->
+    <div id="akvarijum">
+      <div class="zona-oznaka" id="oznakaPovrsina">Površina</div>
+      <div class="zona-oznaka" id="oznakaSredina">Sredina</div>
+      <div class="zona-oznaka" id="oznakaDno">Dno</div>
+      <div id="pijesak"></div>
+    </div>
+
+  </div>
+
+  <!-- Pop-up za slanje mailom -->
+  <div id="mailModal" class="modal">
+    <div class="modal-sadrzaj">
+      <h3>Pošalji mailom</h3>
+      <input type="email" id="mailAdresa" placeholder="primjer@mail.com">
+      <div class="modal-dugmad">
+        <button onclick="posaljiMail()">Pošalji</button>
+        <button class="crveno" onclick="zatvoriMail()">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/alati.js"></script>
+  <script src="js/akvarijum.js"></script>
+</body>
+</html>
