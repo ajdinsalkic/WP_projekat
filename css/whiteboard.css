@@ -1,0 +1,25 @@
+/* ===== Ploča za crtanje ===== */
+canvas {
+  background: white;
+  border-radius: 12px;
+  border: 3px solid var(--tirkiz);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  touch-action: none; /* da se stranica ne pomjera dok crtamo na telefonu */
+  max-width: 100%;
+  cursor: crosshair;
+}
+
+.brze-boje { display: flex; gap: 5px; }
+
+.brze-boje span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #aaa;
+}
+
+.brze-boje span:hover { transform: scale(1.15); }
+
+#gumicaBtn.ukljucena { background: var(--koral); }

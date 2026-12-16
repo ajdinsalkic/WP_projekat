@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ploča za crtanje</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/whiteboard.css">
+</head>
+<body>
+
+  <h1>Ploča za crtanje</h1>
+
+  <div class="alatna-traka">
+    <label>Boja: <input type="color" id="boja" value="#3d0c11"></label>
+
+    <!-- brze boje -->
+    <div class="brze-boje">
+      <span style="background:#3d0c11" data-boja="#3d0c11"></span>
+      <span style="background:#d62828" data-boja="#d62828"></span>
+      <span style="background:#f4a261" data-boja="#f4a261"></span>
+      <span style="background:#f4b400" data-boja="#f4b400"></span>
+      <span style="background:#2e9e44" data-boja="#2e9e44"></span>
+    </div>
+
+    <label>Debljina: <input type="range" id="debljina" min="1" max="30" value="4"></label>
+
+    <button id="gumicaBtn">Gumica</button>
+    <button id="ocistiBtn" class="crveno">Očisti</button>
+    <button onclick="snimiPNG('ploca', 'ploca-za-crtanje')">Snimi kao PNG</button>
+    <button onclick="snimiPDF('ploca', 'ploca-za-crtanje')">Snimi kao PDF</button>
+    <button class="tamno" onclick="otvoriMail()">Pošalji mailom</button>
+  </div>
+
+  <canvas id="ploca" width="1000" height="520"></canvas>
+
+  <!-- Pop-up za slanje mailom -->
+  <div id="mailModal" class="modal">
+    <div class="modal-sadrzaj">
+      <h3>Pošalji mailom</h3>
+      <input type="email" id="mailAdresa" placeholder="primjer@mail.com">
+      <div class="modal-dugmad">
+        <button onclick="posaljiMail()">Pošalji</button>
+        <button class="crveno" onclick="zatvoriMail()">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/alati.js"></script>
+  <script src="js/whiteboard.js"></script>
+</body>
+</html>
