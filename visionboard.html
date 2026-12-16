@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vizuelna ploča</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/visionboard.css">
+</head>
+<body>
+
+  <h1>Vizuelna ploča</h1>
+
+  <div class="alatna-traka">
+    <button onclick="dodajBiljesku()">Bilješka</button>
+    <button onclick="dodajCitat()">Citat</button>
+    <button onclick="document.getElementById('odabirSlike').click()">Slika</button>
+    <input type="file" id="odabirSlike" accept="image/*" hidden>
+    <button onclick="snimiPlocu()">Snimi</button>
+    <button class="crveno" onclick="ocistiPlocu()">Očisti</button>
+    <button onclick="snimiPDF('ploca', 'vizuelna-ploca')">Snimi kao PDF</button>
+    <button class="tamno" onclick="otvoriMail()">Pošalji mailom</button>
+  </div>
+  <p class="uputa">Povuci elemente mišem · klikni na tekst da ga urediš · briše element</p>
+
+  <div id="ploca"></div>
+
+  <!-- Pop-up za slanje mailom -->
+  <div id="mailModal" class="modal">
+    <div class="modal-sadrzaj">
+      <h3>Pošalji mailom</h3>
+      <input type="email" id="mailAdresa" placeholder="primjer@mail.com">
+      <div class="modal-dugmad">
+        <button onclick="posaljiMail()">Pošalji</button>
+        <button class="crveno" onclick="zatvoriMail()">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/alati.js"></script>
+  <script src="js/visionboard.js"></script>
+</body>
+</html>
